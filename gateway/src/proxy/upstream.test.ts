@@ -131,13 +131,13 @@ describe('callUpstreamTool', () => {
     const mockClose = vi.fn().mockResolvedValue(undefined);
 
     vi.doMock('@modelcontextprotocol/sdk/client/index.js', () => ({
-      Client: vi.fn().mockImplementation(() => ({
+      Client: vi.fn().mockImplementation(function () { return {
         connect: mockConnect,
         callTool: mockCallTool,
         close: mockClose,
-      })),
+      }; }),
     }));
-    const transportCtor = vi.fn().mockImplementation(() => ({ kind: 'real-transport' }));
+    const transportCtor = vi.fn().mockImplementation(function () { return { kind: 'real-transport' }; });
     vi.doMock('@modelcontextprotocol/sdk/client/streamableHttp.js', () => ({
       StreamableHTTPClientTransport: transportCtor,
     }));

@@ -19,6 +19,6 @@
     "smoke:dpop": "npm run smoke:dpop -w bootstrap"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   }
 }

@@ -665,7 +665,7 @@ const ZOD_ARG_TYPE: Record<ToolArgType, () => z.ZodTypeAny> = {
  *  `tools/list` inputSchema has real named properties, not an empty
  *  object — and so tools/call actually validates them field-by-field. */
 function shapeFromArgs(args: Record<string, ToolArgType>): z.ZodRawShape {
-  const shape: z.ZodRawShape = {};
+  const shape: Record<string, z.ZodType> = {}; // zod 4 ZodRawShape is readonly
   for (const [field, type] of Object.entries(args)) {
     shape[field] = ZOD_ARG_TYPE[type]();
   }

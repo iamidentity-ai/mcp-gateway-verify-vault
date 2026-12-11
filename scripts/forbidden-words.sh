@@ -18,7 +18,8 @@ MATCHES=$(grep -rniE "$PATTERN" \
   --include='*.ts' --include='*.js' --include='*.json' --include='*.md' \
   --include='*.sql' --include='*.sh' --include='*.yml' --include='*.yaml' \
   --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git \
-  . 2>/dev/null | grep -v 'scripts/forbidden-words.sh' || true)
+  . 2>/dev/null | grep -v 'scripts/forbidden-words.sh' \
+  | grep -v '"integrity": "sha512-' || true)  # random base64 in lockfile hashes can spell a word
 
 # Person names must never appear. CASE-SENSITIVE on purpose: the jose npm
 # package (the crypto library, always lowercase) is a legitimate dependency
